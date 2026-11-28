@@ -33,3 +33,11 @@ Keep public documentation factual: product behavior, build instructions, contrac
 ## External Actions
 
 Editing, committing, branch pushing, tagging, publishing and installing are separate authorization boundaries. Generic continuation does not authorize external communication. Before a push, present the exact changed-file list, commit message, account, repository, branch, visibility and triggered workflows. Preserve local changes until their ownership and scope are established.
+
+## Version Numbering (user decision 2026-11-29)
+
+- This is a public repository without a separate development repository. Every push that changes the product is a release and uses plain `X.Y.Z` (Semantic Versioning 2.0.0, written `X.Y.Z.0` where Visual Studio requires four parts). Do not use pre-release suffixes; the VS Marketplace accepts plain versions only.
+- Raise the version on every product-changing push: PATCH for fixes only, MINOR for new features or behavior changes, MAJOR for incompatible changes.
+- Version owner: `src/RawBufferVisualizer.VisualStudio.Vssdk/source.extension.vsixmanifest` `Identity Version`, kept equal to `<Version>`, `AssemblyVersion` and `FileVersion` in the Classic, Extensibility and Vssdk project files. `scripts/Bump-VisualStudioExtensionVersion.ps1` updates those and `RawBufferVisualizerPackage.cs`. In the same `release: vX.Y.Z` commit, also update `src/RawBufferVisualizer.VisualStudio/ReleaseAnnouncement.cs`, `src/RawBufferVisualizer.VisualStudio.Extensibility/Resources/ReleaseNotes.txt`, `CHANGELOG.md`, the README current-version line, `docs/README.md` and the `docs/marketplace-*-<version>` files, then run `scripts/Test-ReleaseCommunication.ps1`.
+- `CHANGELOG.md` owns the version history in Keep a Changelog format with `[Unreleased]` on top. The README keeps one current-version line and a link to the CHANGELOG; at the next release, replace the README release table with that link.
+- Tag each release `vX.Y.Z`; `release.yml` runs on that tag, so review it before pushing a tag. Commit, push, tag, Release and Marketplace publication remain separately approved steps.
